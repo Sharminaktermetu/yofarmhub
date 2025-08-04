@@ -1,0 +1,101 @@
+"use client";
+
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
+
+import { Button } from "@/components/atoms/button";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/atoms/form";
+import { Input } from "@/components/atoms/input";
+
+import Link from "next/link";
+import { useState } from "react";
+
+import { VerifyForm } from "./verifyForm";
+
+
+
+
+
+const formSchema = z.object({
+  email: z.string().email({ message: "Enter a valid email" }),
+});
+
+const ForgetPassForm = () => {
+ const [showCodeSend, setShowCodeSend] = useState(false);
+
+
+
+  const form = useForm<z.infer<typeof formSchema>>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      email: "",
+    },
+  });
+
+  function onSubmit(values: z.infer<typeof formSchema>) {
+    console.log(values);
+    if (values.email) {
+      setShowCodeSend(true); 
+    }
+  }
+
+
+  return (
+    
+    <div className="min-h-screen flex items-center justify-center">
+      <div className="bg-[#F5F5F5] px-8 py-10 shadow-lg rounded-xl w-full max-w-2xl">
+        <div className="mb-6">
+          <h1 className="text-2xl md:text-3xl font-bold text-gray-900">
+            Forget Page
+          </h1>
+        </div>
+          {!showCodeSend ? (
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
+            {/* Email */}
+            <FormField
+              control={form.control}
+              name="email"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Email Address</FormLabel>
+                  <FormControl>
+                    <Input placeholder="Enter your Email" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <div className="col-span-1 md:col-span-2 ">
+              <Button
+             
+                type="submit"
+                className="w-full bg-primary mt-4 text-white py-4 px-6 h-14"
+              >
+                Send Code
+              </Button>
+              <p className="text-center text-sm mt-3">
+                Back to?{" "}
+                <Link href="/login" className="text-blue-600 underline">
+                  Login
+                </Link>
+              </p>
+            </div>
+          </form>
+        </Form> ): (
+        <VerifyForm />
+      )}
+      </div>
+    </div>
+  );
+};
+export default ForgetPassForm;
