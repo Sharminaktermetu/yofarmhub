@@ -6,29 +6,51 @@ import { useState } from 'react'
 import { Button } from '@/components/atoms/button'
 import { ReusableTable, TableColumn } from '@/components/atoms/DataTable'
 import { Drawer, DrawerContent, DrawerTrigger } from '@/components/atoms/drawer'
+import { useFetchResourceQuery } from '@/redux/api/curd'
+import {  diagnosticRoutes } from '@/constants/end-point'
+import { tagTypes } from '@/redux/tag-types'
 
 
-type User = {
+export type Diagnostic = {
   id: number
-  name: string
+  username: string
   email: string
+  uniqueId: string
+  phoneNumber?: string
+  dateOfBirth?: string
+ 
+  
 }
 
-const sampleUsers: User[] = [
-  { id: 1, name: 'Alice', email: 'alice@mail.com' },
-  { id: 2, name: 'Bob', email: 'bob@mail.com' },
-]
 
-const columns: TableColumn<User>[] = [
-  { key: 'name', label: 'Name' },
-  { key: 'email', label: 'Email' },
-]
+const columns: TableColumn<Diagnostic>[] = [
+
+  { key: 'username', label: 'Dignostic Name' },
+  { key: 'uniqueId', label: 'Dignostic ID' },
+ 
+  { key: 'email', label: 'Email Address' },
+  { key: 'phoneNumber', label: 'Phone Number' },
+  { key: 'dateOfBirth', label: 'Date of Birth' },
+ 
+
+
+];
+
+
 
 export default function TableWithDrawer() {
-  const [selectedUser, setSelectedUser] = useState<User | null>(null)
+  const [selectedUser, setSelectedUser] = useState<Diagnostic | null>(null)
   const [drawerOpen, setDrawerOpen] = useState(false)
 
-  const handleDetailsClick = (user: User) => {
+  const { data: diagnostic, isLoading: isDiagnosticLoading } = useFetchResourceQuery({
+        url: diagnosticRoutes.get,
+        tags: tagTypes.diagnostic
+    });
+    
+   const diagnosticData = diagnostic?.result || [];
+
+
+  const handleDetailsClick = (user: Diagnostic) => {
     setSelectedUser(user)
     setDrawerOpen(true)
   }
@@ -36,24 +58,26 @@ export default function TableWithDrawer() {
   return (
     <>
       <ReusableTable
-        data={sampleUsers}
+        data={diagnosticData || []}
         columns={columns}
         onDetailsClick={handleDetailsClick}
       />
 
       <Drawer open={drawerOpen} onOpenChange={setDrawerOpen}>
         <DrawerTrigger asChild />
-        <DrawerContent className="h-full max-w-md ml-auto overflow-y-auto p-4">
+        <DrawerContent className="h-screen max-w-md ml-auto  p-4">
           {selectedUser && (
             <div>
-              <h2 className="text-lg font-semibold">User Details</h2>
-              <p>Name: {selectedUser.name}</p>
-              <p>Email: {selectedUser.email}</p>
+              <h2 className="text-lg font-semibold mb-4">Patient Details</h2>
+              <p><strong>Name:</strong> {selectedUser.username}</p>
+              <p><strong>ID:</strong> {selectedUser.id}</p>
+              <p><strong>Email:</strong> {selectedUser.email}</p>
+              <p><strong>Phone:</strong> {selectedUser.phoneNumber}</p>
+              <p><strong>Date of Birth:</strong> {selectedUser.dateOfBirth}</p>
+              <Button variant="outline" size="sm" onClick={() => setDrawerOpen(false)}>
+                Close
+              </Button>
 
-              <div className="mt-4 flex gap-2">
-                <Button>Back To List</Button>
-                <Button variant="destructive">Permanently Delete</Button>
-              </div>
             </div>
           )}
         </DrawerContent>

@@ -46,8 +46,7 @@ const AdminLoginForm = () => {
       email: "",
       password: "",
       phoneNumber: "+8801755876658",
-      fcmToken:
-        "fhO53Tk6TimNODXwNHX4eZ:APA91bERGsJcgcte5pkPNH5tZxjZKWSmss235NlcDVac75mUlmuley1i7t61t0coaSCyMHpDcKA_s2DWT1ZuR0rM-anmJdsg4y4JmPIm9jxlwoCUwtgX5U",
+      fcmToken: process.env.NEXT_PUBLIC_fcmToken || "",
       type: "email",
     },
   });
@@ -65,7 +64,7 @@ const AdminLoginForm = () => {
       }).unwrap();
 
       // Store token and user in Redux
-      dispatch(setAuth({ token: response.result.accessToken, user: response.result.role }));
+      dispatch(setAuth({ token: response.result.accessToken }));
       showTost("success", "Login successful!");
       navigate.push("/dashboard"); // Redirect
     } catch (error: any) {

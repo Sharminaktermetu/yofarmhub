@@ -1,32 +1,52 @@
 // components/ReportCard.tsx
 import { Card, CardContent } from "@/components/atoms/card";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, Edit } from "lucide-react";
+import Image from "next/image";
+
+type DoctorDetails = {
+  BMDC_No: string;
+  availableDate: string;
+  availableTime: string;
+  day: string[];
+  designation?: string;
+  qualifications?: string;
+};
+
+type Doctor = {
+  uniqueId: string;
+  avatar?: string;
+  username?: string;
+  doctor: DoctorDetails;
+};
+
+type Report = {
+  doctorName: string;
+  speciality: string;
+  degree: string;
+  bmdcNo: string;
+  availableDate: string;
+  availableTime: string;
+  patientName: string;
+  patientId: string;
+  status: string;
+  reportDate: string;
+  amount: number;
+  testReport: string[];
+  doctorImage?: string;
+  doctor: Doctor;
+};
 
 type ReportCardProps = {
-  report: {
-    doctorName: string;
-    speciality: string;
-    degree: string;
-    doctorId: string;
-    bmdcNo: string;
-    availableDate: string;
-    availableTime: string;
-    patientName: string;
-    patientId: string;
-    status: string;
-    reportDate: string;
-    amount: number;
-    tests: string[];
-    doctorImage?: string;
-  };
+  report: Report;
 };
 
 export default function ReportCard({ report }: ReportCardProps) {
+
+  
   const reportFields = [
-    { label: "Doctor ID", value: report.doctorId },
-    { label: "BMDC No", value: report.bmdcNo },
-    { label: "Available Date", value: report.availableDate },
-    { label: "Available Time", value: report.availableTime },
+    { label: "Doctor ID", value: report.doctor.uniqueId },
+    { label: "BMDC No", value: report.doctor.doctor.BMDC_No },
+    { label: "Available Date", value: report.doctor.doctor.day.map(sday => sday).join(", ") },
     { label: "Patient Name", value: report.patientName },
     { label: "Patient ID", value: report.patientId },
     {
@@ -47,15 +67,18 @@ export default function ReportCard({ report }: ReportCardProps) {
       <CardContent className="p-6 space-y-4 text-sm">
         {/* Doctor Info */}
         <div className="flex items-center gap-3">
-          <img
-            src={report.doctorImage || "/avatar.png"}
+          <Image
+            width={48}
+            height={48}
+            src={report.doctor.avatar || "/avatar.png"}
             alt="Doctor"
             className="w-12 h-12 rounded-full object-cover"
           />
           <div>
-            <h3 className="font-semibold text-base">{report.doctorName}</h3>
-            <p className="text-blue-600 text-sm">{report.speciality}</p>
-            <p className="text-xs text-gray-500">{report.degree}</p>
+            <h3 className="font-semibold text-base">{report.doctor.username}</h3>
+                <p className=" text-blue-600 text-sm font-semibold">{report.doctor.doctor.designation}</p>
+            <p className="text-xs text-gray-500">{report.doctor.doctor.qualifications}</p>
+
           </div>
         </div>
 
@@ -77,7 +100,7 @@ export default function ReportCard({ report }: ReportCardProps) {
         <div>
           <p className="text-sm font-semibold mb-1 mt-8">Test Report’s</p>
           <div className="flex flex-wrap gap-2">
-            {report.tests.map((test, idx) => (
+            {report.testReport.map((test, idx) => (
               <span
                 key={idx}
                 className="text-xs bg-gray-100 text-gray-700 px-3 py-1 rounded-full border"

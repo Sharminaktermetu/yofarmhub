@@ -16,31 +16,60 @@ import {
 import { Input } from "@/components/atoms/input";
 
 import Link from "next/link";
+import useToaster from "@/hooks/useToaster";
+
+import { useAppDispatch } from "@/hooks/redux-hooks";
+import { useCreateResourceMutation } from "@/redux/api/curd";
+import { authRoutes } from "@/constants/end-point";
+import { tagTypes } from "@/redux/tag-types";
+import { setAuth } from "@/redux/features/slice/authSlice";
+import { useRouter } from "next/navigation";
 
 
 const formSchema = z.object({
-  diagonistId: z.string().min(1, "Diagnostic id is required"),
+  diagnosticID: z.string().min(1, "Diagnostic id is required"),
   email: z.string().email({ message: "Enter a valid email" }),
-
-  license: z.string().min(1, "License is required"),
 
   password: z.string().min(8, "Minimum 8 characters"),
 });
 
 const LoginForm = () => {
+
+ const showTost = useToaster();
+  const navigate = useRouter();
+  const dispatch = useAppDispatch();
+
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      diagonistId: "",
-      email: "",
-
-      password: "",
+      diagnosticID: "DA-CPSXQP5Z",
+      email: "medech@example.com",
+      password: "StrongPass456",
     },
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
-  }
+    const [loginDiagnostic, { isLoading }] = useCreateResourceMutation();
+
+    const onSubmit = async (data: any) => {
+      console.log('clicked')
+      try {
+        const payload = { ...data };
+        const response = await loginDiagnostic({
+          url: authRoutes.diagnosticLogin,
+          tags: tagTypes.auth,
+          payload,
+          
+        }).unwrap();
+  
+        // Store token and user in Redux
+        dispatch(setAuth({ token: response.result.accessToken }));
+        showTost("success", "Login successful!");
+        navigate.push("/dashboard"); // Redirect
+      } catch (error: any) {
+        showTost("error", error.data?.message || "Login failed!");
+      }
+    };
 
   return (
     <div className="min-h-screen flex items-center justify-center">
@@ -56,7 +85,7 @@ const LoginForm = () => {
           
             <FormField
               control={form.control}
-              name="diagonistId"
+              name="diagnosticID"
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>Diagnostic ID</FormLabel>
@@ -108,12 +137,14 @@ const LoginForm = () => {
               Forgot Password
             </Link>
             <div className="col-span-1 md:col-span-2 ">
-              <Button
-                type="submit"
-                className="w-full bg-primary mt-4 text-white py-4 px-6 h-14"
-              >
-                Login Account
-              </Button>
+            {/* disable button if isloading */}
+            <Button
+              type="submit"
+              className="w-full bg-primary mt-4 text-white py-4 px-6 h-14"
+              disabled={isLoading}
+            >
+              Login Account
+            </Button>
               <p className="text-center text-sm mt-3">
                 You don’t have an account?{" "}
                 <Link href="/signup" className="text-blue-600 underline">

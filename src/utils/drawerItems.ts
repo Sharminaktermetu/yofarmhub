@@ -13,13 +13,7 @@ import { LiaMoneyBillWaveSolid } from "react-icons/lia";
 
 export const drawerItems = (role: userRole): DrawerItem[] => {
   const roleMenus: DrawerItem[] = []
-  const defaultMenus = [
-    {
-      title: 'Profile',
-      path: `${role as string}`,
-      icon: FiUser,
-    },
-  ]
+  
   switch (role) {
     case USER_ROLE.ADMIN:
       roleMenus.push(
@@ -60,6 +54,11 @@ export const drawerItems = (role: userRole): DrawerItem[] => {
           path: `${role}/report-history`,
           icon: LiaBusinessTimeSolid,
         },
+          {
+      title: 'Profile',
+      path: `${role as string}`,
+      icon: FiUser,
+    },
       
       )
       break
@@ -70,7 +69,7 @@ export const drawerItems = (role: userRole): DrawerItem[] => {
       break
   }
 
-  return [...roleMenus, ...defaultMenus]
+  return [...roleMenus]
 }
 
 export const footerItems = [

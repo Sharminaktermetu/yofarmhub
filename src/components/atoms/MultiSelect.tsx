@@ -39,7 +39,7 @@ export function MultiSelectShadcn({ value, onChange }: MultiSelectProps) {
       <Label className="mb-1 block">Test Report’s</Label>
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
-          <Button variant="outline" className="w-full justify-between">
+          <Button variant="outline" className="w-full justify-between text-sm font-normal">
             {value.length > 0 ? `${value.length} selected` : "Select Test Reports"}
             <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
           </Button>

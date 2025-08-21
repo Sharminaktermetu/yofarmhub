@@ -16,30 +16,73 @@ import {
 import { Input } from "@/components/atoms/input";
 
 import Link from "next/link";
+import { authRoutes } from "@/constants/end-point";
+import { tagTypes } from "@/redux/tag-types";
+import useToaster from "@/hooks/useToaster";
+import { useUpdateResourceMutation } from "@/redux/api/curd";
+import { useAppDispatch } from "@/hooks/redux-hooks";
+import { setAuth } from "@/redux/features/slice/authSlice";
+
+
 const formSchema = z
   .object({
-    password: z.string().min(8, "Minimum 8 characters"),
+    newPassword: z.string().min(6, "Minimum 6 characters"),
     confirmPassword: z.string(),
   })
-  .refine((data) => data.password === data.confirmPassword, {
+  .refine((data) => data.newPassword === data.confirmPassword, {
     message: "Passwords do not match",
     path: ["confirmPassword"],
   });
 
 const SetNewpassword = () => {
-
+  const showTost = useToaster();
+  const dispatch = useAppDispatch();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      password: "",
+      newPassword: "",
       confirmPassword: "",
     },
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
+  const [updatePassword, { isLoading }] = useUpdateResourceMutation();
+
+async function onSubmit(values: z.infer<typeof formSchema>) {
+  try {
+    const token = localStorage.getItem("token"); // or wherever you store it
+    const apiKey = process.env.NEXT_PUBLIC_apiKey;    // or hardcode/test value
+
+    const response = await fetch('http://31.97.228.78:5002/api/v1/auth/password/reset', {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `${token}`,
+        "x-api-key": apiKey || "",
+      },
+      body: JSON.stringify({
+        newPassword: values.newPassword, // ✅ adjust field name based on backend spec
+      }),
+    });
+
+    const data = await response.json();
+    console.log(data)
+
+    if (!response.ok) {
+      throw new Error(data.message || "Failed to update password");
+    }
+
+    showTost("success", "Password updated successfully!");
+
+    if (data?.result?.accessToken) {
+      dispatch(setAuth({ token: data.result.accessToken }));
+    }
+  } catch (error: any) {
+    showTost("error", error.message || "Something went wrong");
   }
+}
+
+
 
   return (
     <div>
@@ -48,7 +91,7 @@ const SetNewpassword = () => {
           {/* Password */}
           <FormField
             control={form.control}
-            name="password"
+            name="newPassword"
             render={({ field }) => (
               <FormItem>
                 <FormLabel>New Password</FormLabel>

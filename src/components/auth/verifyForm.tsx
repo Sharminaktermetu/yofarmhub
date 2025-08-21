@@ -16,27 +16,46 @@ import {
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "../atoms/input-otp";
 import { useState } from "react";
 import SetNewpassword from "./SetNewpassword";
+import { useCreateResourceMutation } from "@/redux/api/curd";
+import { authRoutes } from "@/constants/end-point";
+import { tagTypes } from "@/redux/tag-types";
+import { useAppDispatch } from "@/hooks/redux-hooks";
+import useToaster from "@/hooks/useToaster";
+import { setAuth } from "@/redux/features/slice/authSlice";
 
 const formSchema = z.object({
-  code: z.string().min(6, "Minimum 6 characters"),
+  otpCode: z.string().min(4, "Minimum 4 characters"),
 });
 
 export function VerifyForm() {
  const [newPass, setNewPass] = useState(false);
-
+ const dispatch = useAppDispatch();
+  const showTost = useToaster();
 
   const forms = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      code: "",
+      otpCode: "",
     },
   });
-
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
-    if (values.code) {
-      setNewPass(true)
-    }
+ const [forgetPassword, { isLoading }] = useCreateResourceMutation();
+ async function onSubmit(values: z.infer<typeof formSchema>) {
+   
+        const payload = { ...values };
+       const response = await forgetPassword({
+         url: authRoutes.verify_otp,
+         tags: tagTypes.auth,
+         payload,
+       }).unwrap();
+       if (response.success === true) {
+         
+         showTost("success", "Code sent successfully!");
+         setNewPass(true);
+       } else {
+         // Handle error case
+       showTost("error", response.message);
+       }
+        dispatch(setAuth({ token: response.result.accessToken }));
   }
 
   return (
@@ -46,7 +65,7 @@ export function VerifyForm() {
         <form onSubmit={forms.handleSubmit(onSubmit)} className="space-y-6">
           <FormField
             control={forms.control}
-            name="code"
+            name="otpCode"
             render={({ field }) => (
               <FormItem>
                 <FormControl>
@@ -56,8 +75,7 @@ export function VerifyForm() {
                       <InputOTPSlot index={1} />
                       <InputOTPSlot index={2} />
                       <InputOTPSlot index={3} />
-                      <InputOTPSlot index={4} />
-                      <InputOTPSlot index={5} />
+                     
                      
                     </InputOTPGroup>
                   </InputOTP>
@@ -67,7 +85,7 @@ export function VerifyForm() {
             )}
           />
 
-          <Button className="w-full bg-primary text-white" type="submit">
+          <Button className="w-[50%] mx-auto bg-primary text-white" type="submit">
             Submit Code
           </Button>
           
