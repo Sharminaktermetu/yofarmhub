@@ -35,6 +35,7 @@ const formSchema = z.object({
 
 const LoginForm = () => {
 
+
  const showTost = useToaster();
   const navigate = useRouter();
   const dispatch = useAppDispatch();
@@ -43,16 +44,16 @@ const LoginForm = () => {
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      diagnosticID: "DA-CPSXQP5Z",
-      email: "medech@example.com",
+      diagnosticID: "DA-PHLBB02N",
+      email: "mede6h@eample.com",
       password: "StrongPass456",
     },
   });
 
     const [loginDiagnostic, { isLoading }] = useCreateResourceMutation();
 
-    const onSubmit = async (data: any) => {
-      console.log('clicked')
+    const onSubmit = async (data: z.infer<typeof formSchema>) => {
+
       try {
         const payload = { ...data };
         const response = await loginDiagnostic({
@@ -66,8 +67,12 @@ const LoginForm = () => {
         dispatch(setAuth({ token: response.result.accessToken }));
         showTost("success", "Login successful!");
         navigate.push("/dashboard"); // Redirect
-      } catch (error: any) {
-        showTost("error", error.data?.message || "Login failed!");
+      } catch (error: unknown) {
+        if (error instanceof Error) {
+          showTost("error", error.message || "Login failed!");
+        } else {
+          showTost("error", "Login failed!");
+        }
       }
     };
 

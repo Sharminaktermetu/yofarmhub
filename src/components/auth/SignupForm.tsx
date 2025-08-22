@@ -83,7 +83,7 @@ const [createUser, { isLoading }] = useCreateResourceMutation();
 
 async function onSubmit(values: z.infer<typeof formSchema>) {
    const formData = new FormData();
-  const { confirmPassword, diagnosticLogo,dateOfBirth, ...rest } = values;
+  const {dateOfBirth, ...rest } = values;
 
   const isoDate = new Date(`${dateOfBirth}-01-01T00:00:00.000Z`).toISOString();
 
@@ -121,7 +121,7 @@ showTost("success", response.message || "Registration successful!");
   
     navigate.push("/dashboard"); // Or your target route
 
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Error creating user:", error);
     showTost("error",  "User creation failed!");
   }

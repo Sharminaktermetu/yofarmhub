@@ -49,7 +49,7 @@ const ForgetPassForm = () => {
       deliveryType: "email",
     },
   });
-  const [forgetPassword, { isLoading }] = useCreateResourceMutation();
+  const [forgetPassword] = useCreateResourceMutation();
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     const payload = { ...values };

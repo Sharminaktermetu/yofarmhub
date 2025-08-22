@@ -25,6 +25,7 @@ export const rootCanonicalUrlRoutes = {
 
 //auth
 export const authRoutes = {
+    myProfile: `${rootAuthRoute}/me`,
     diagnosticForm: `${rootRoutes}/diagnostic`,
     diagnosticLogin: `${rootRoutes}/diagnostic/login`,
     login: `${rootAuthRoute}/login`,
@@ -33,19 +34,12 @@ export const authRoutes = {
     new_password: `${rootAuthRoute}/password/reset`,
     verify_otp: `${rootAuthRoute}/otp/verify`,
     get_all_user: `${rootAuthRoute}/get-all-user`,
-    delete_user: (id: string) => `${rootAuthRoute}/delete-user/${id}`,
+    delete_user: (id: string) => `${rootAuthRoute}/account-delete/${id}`,
     update_user: (id: string) => `${rootAuthRoute}/update-user/${id}`,
     getById: (id: string) => `${rootAuthRoute}/single-user/${id}`
 };
 
-// //class schedule
-// export const classScheduleRoutes = {
-//     getAll: rootClassScheduleRoute,
-//     create: rootClassScheduleRoute,
-//     delete: (id: string) => `${rootClassScheduleRoute}/${id}`,
-//     getById: (id: string) => `${rootClassScheduleRoute}/${id}`,
-//     update: (id: string) => `${rootClassScheduleRoute}/${id}`
-// };
+
 
 //doctor
 export const doctorRoutes = {

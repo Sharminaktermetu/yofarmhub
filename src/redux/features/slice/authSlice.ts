@@ -5,7 +5,7 @@ import {jwtDecode} from 'jwt-decode';
 type DecodedToken = {
 
   role: string;
-  [key: string]: any; // optional extra fields like username, iat, exp
+  [key: string]: unknown; // optional extra fields like username, iat, exp
 };
 
 // Define the AuthState type

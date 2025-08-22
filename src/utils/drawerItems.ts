@@ -75,7 +75,7 @@ export const drawerItems = (role: userRole): DrawerItem[] => {
 export const footerItems = [
  
   {
-    title: '',
+    title: 'Logout',
     path: '#',
     icon: IoIosLogOut,
   },

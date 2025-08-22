@@ -1,11 +1,11 @@
 import { baseApi } from "./baseApi";
 import { tagTypes } from "../tag-types";
 import { normalizeTags } from "@/utils/helper/generite-tag";
-interface ExecuteCommonApiParams<T = any> {
+interface ExecuteCommonApiParams<T = unknown> {
   payload?: T;
   url: string;
   tags?: tagTypes | tagTypes[];
-  params?: Record<string, any>;
+  params?: Record<string, unknown>;
 }
 
 export const commonApi = baseApi.injectEndpoints({

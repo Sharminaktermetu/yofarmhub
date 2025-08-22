@@ -8,10 +8,10 @@ const initialState = {
     alertType: 'default'
 };
 
-export const alertReducer = (state = initialState, action: any) => {
+export const alertReducer = (state = initialState, action: { type: string; payload?: unknown }) => {
     switch (action.type) {
         case SHOW_ALERT:
-            return { ...state, ...action.payload, isOpen: true };
+            return { ...state, ...(typeof action.payload === 'object' && action.payload !== null ? action.payload : {}), isOpen: true };
         case HIDE_ALERT:
             return { ...initialState };
         default:

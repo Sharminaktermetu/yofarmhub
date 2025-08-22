@@ -1,6 +1,6 @@
 // components/ReportCard.tsx
 import { Card, CardContent } from "@/components/atoms/card";
-import { CheckCircle2, Edit } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import Image from "next/image";
 
 type DoctorDetails = {
@@ -19,7 +19,7 @@ type Doctor = {
   doctor: DoctorDetails;
 };
 
-type Report = {
+export type Report = {
   doctorName: string;
   speciality: string;
   degree: string;

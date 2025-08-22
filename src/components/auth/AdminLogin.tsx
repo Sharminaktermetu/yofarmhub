@@ -51,9 +51,9 @@ const AdminLoginForm = () => {
     },
   });
 
-  const [loginUser, { isLoading }] = useCreateResourceMutation();
+  const [loginUser] = useCreateResourceMutation();
 
-  const onSubmit = async (data: any) => {
+  const onSubmit = async (data: z.infer<typeof formSchema>) => {
     try {
       const payload = { ...data };
       const response = await loginUser({
@@ -67,8 +67,12 @@ const AdminLoginForm = () => {
       dispatch(setAuth({ token: response.result.accessToken }));
       showTost("success", "Login successful!");
       navigate.push("/dashboard"); // Redirect
-    } catch (error: any) {
-      showTost("error", error.data?.message || "Login failed!");
+    } catch (error: unknown) {
+      if (error instanceof Error) {
+        showTost("error", error.message || "Login failed!");
+      } else {
+        showTost("error", "Login failed!");
+      }
     }
   };
 

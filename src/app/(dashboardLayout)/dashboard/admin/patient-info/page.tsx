@@ -15,20 +15,17 @@ export type User = {
   id: number
   username: string
   email: string
-
+uniqueId: string
   phoneNumber?: string
   dateOfBirth?: string
   
 }
 
-const sampleUsers: User[] = [
-  { id: 1, username: 'Alice', email: 'alice@mail.com', phoneNumber: '123-456-7890', dateOfBirth: '1990-01-01' },
-  { id: 2, username: 'Bob', email: 'bob@mail.com', phoneNumber: '987-654-3210', dateOfBirth: '1992-02-02' },
-]
+
 
 const columns: TableColumn<User>[] = [
   { key: 'username', label: 'Patient Name' },
-  { key: 'id', label: 'Patient ID' },
+  { key: 'uniqueId', label: 'Patient ID' },
   { key: 'email', label: 'Email Address' },
   { key: 'phoneNumber', label: 'Phone Number' },
   { key: 'dateOfBirth', label: 'Date of Birth' },
@@ -53,9 +50,15 @@ export default function TableWithDrawer() {
   return (
     <>
       <ReusableTable
-        data={patientData || sampleUsers}
+        data={patientData || []}
         columns={columns}
         onDetailsClick={handleDetailsClick}
+        currentPage={1}
+        pageSize={10}
+        totalItems={patientData.length}
+        onPageChange={(page) => console.log("Page changed to:", page)}
+        // add is loading
+        isLoading={isPatientLoading}
       />
 
       <Drawer open={drawerOpen} onOpenChange={setDrawerOpen}>
@@ -65,7 +68,7 @@ export default function TableWithDrawer() {
             <div>
               <h2 className="text-lg font-semibold mb-4">Patient Details</h2>
               <p><strong>Name:</strong> {selectedUser.username}</p>
-              <p><strong>ID:</strong> {selectedUser.id}</p>
+              <p><strong>ID:</strong> {selectedUser.uniqueId}</p>
               <p><strong>Email:</strong> {selectedUser.email}</p>
               <p><strong>Phone:</strong> {selectedUser.phoneNumber}</p>
               <p><strong>Date of Birth:</strong> {selectedUser.dateOfBirth}</p>

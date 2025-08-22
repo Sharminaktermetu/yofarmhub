@@ -27,19 +27,28 @@ const columns: TableColumn<User>[] = [
 export default function TableWithDrawer() {
   const [selectedUser, setSelectedUser] = useState<User | null>(null)
   const [drawerOpen, setDrawerOpen] = useState(false)
+  // is loading
+  const [isLoading, setIsLoading] = useState(false)
 
   const handleDetailsClick = (user: User) => {
     setSelectedUser(user)
     setDrawerOpen(true)
+    setIsLoading(true)
   }
 
   return (
     <>
       <ReusableTable
-        data={sampleUsers}
-        columns={columns}
-        onDetailsClick={handleDetailsClick}
-      />
+             data={sampleUsers || []}
+             columns={columns}
+             onDetailsClick={handleDetailsClick}
+             currentPage={1}
+             pageSize={10}
+             totalItems={sampleUsers.length}
+             onPageChange={(page) => console.log("Page changed to:", page)}
+             // add is loading
+             isLoading={isLoading}
+           />
 
       <Drawer open={drawerOpen} onOpenChange={setDrawerOpen}>
         <DrawerTrigger asChild />

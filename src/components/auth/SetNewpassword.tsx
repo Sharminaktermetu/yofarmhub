@@ -16,10 +16,7 @@ import {
 import { Input } from "@/components/atoms/input";
 
 import Link from "next/link";
-import { authRoutes } from "@/constants/end-point";
-import { tagTypes } from "@/redux/tag-types";
 import useToaster from "@/hooks/useToaster";
-import { useUpdateResourceMutation } from "@/redux/api/curd";
 import { useAppDispatch } from "@/hooks/redux-hooks";
 import { setAuth } from "@/redux/features/slice/authSlice";
 
@@ -46,7 +43,7 @@ const SetNewpassword = () => {
     },
   });
 
-  const [updatePassword, { isLoading }] = useUpdateResourceMutation();
+  // const [updatePassword, { isLoading }] = useUpdateResourceMutation();
 
 async function onSubmit(values: z.infer<typeof formSchema>) {
   try {
@@ -77,8 +74,12 @@ async function onSubmit(values: z.infer<typeof formSchema>) {
     if (data?.result?.accessToken) {
       dispatch(setAuth({ token: data.result.accessToken }));
     }
-  } catch (error: any) {
-    showTost("error", error.message || "Something went wrong");
+  } catch (error: unknown) {
+    if (error instanceof Error) {
+      showTost("error", error.message || "Something went wrong");
+    } else {
+      showTost("error", "Something went wrong");
+    }
   }
 }
 
@@ -134,7 +135,7 @@ async function onSubmit(values: z.infer<typeof formSchema>) {
               Submit code
             </Button>
             <p className="text-center text-sm mt-3">
-              Couldn't get the code? {" "}
+              Couldn&apos;t get the code? {" "}
               <Link href="/signup" className="text-blue-600 underline">
                 Resend Code
               </Link>

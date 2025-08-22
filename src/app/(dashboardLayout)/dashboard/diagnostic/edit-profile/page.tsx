@@ -7,7 +7,7 @@ import { useState } from "react";
 import { Card } from "@/components/atoms/card";
 import { Input } from "@/components/atoms/input";
 import { Button } from "@/components/atoms/button";
-import { Camera, CheckCircle2 } from "lucide-react";
+import { Camera } from "lucide-react";
 import Image from "next/image";
 import { Label } from "@/components/atoms/label";
 import { diagnosticRoutes } from "@/constants/end-point";
@@ -39,7 +39,7 @@ export default function DiagnosticForm() {
 
   const onSubmit = async (values: FormValues) => {
     const formData = new FormData();
-    const { diagnosticLogo, ...rest } = values;
+    const {  ...rest } = values;
 
     // Append body data
     formData.append("bodyData", JSON.stringify(rest));
@@ -51,7 +51,7 @@ export default function DiagnosticForm() {
 
     try {
       const response = await profileUpdate({
-        url: diagnosticRoutes.profile("4e3520d7-c957-486d-862a-2144d36bd360"), // your diagnostic ID
+        url: diagnosticRoutes.profile("4e3520d7-c957-486d-862a-2144d36bd360"), // 
         tags: tagTypes.auth,
         payload: formData,
       }).unwrap();
@@ -61,8 +61,8 @@ export default function DiagnosticForm() {
       } else {
         showTost("error", response.message || "Update failed");
       }
-    } catch (error) {
-      showTost("error", "An error occurred while updating");
+    } catch (e: unknown) {
+      showTost("error", (e as { message?: string }).message || "An error occurred");
     }
   };
 

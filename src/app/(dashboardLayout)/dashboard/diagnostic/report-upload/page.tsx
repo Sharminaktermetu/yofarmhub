@@ -7,7 +7,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 
 import { Input } from "@/components/atoms/input";
 import { Button } from "@/components/atoms/button";
-import { Label } from "@/components/atoms/label";
 import { Card, CardContent } from "@/components/atoms/card";
 import { UploadCloud, FileText, X } from "lucide-react";
 import { MultiSelectShadcn } from "@/components/atoms/MultiSelect";
@@ -20,7 +19,6 @@ import {
   doctorRoutes,
   patientRoutes,
 } from "@/constants/end-point";
-import { tagTypes } from "@/redux/tag-types";
 import useToaster from "@/hooks/useToaster";
 import {
   Form,
@@ -43,6 +41,7 @@ import {
   CommandItem,
 } from "@/components/atoms/command";
 
+
 const formSchema = z.object({
   doctorId: z.string().min(1, "Doctor ID is required"),
   patientId: z.string().min(1, "Patient ID is required"),
@@ -63,11 +62,11 @@ export default function ReportUploadForm() {
   const [searchValue, setSearchValue] = useState("");
   const [searchDoctor, setSearchDoctor] = useState("");
 
-  const { data: doctors, isLoading: isDoctorLoading } = useFetchResourceQuery({
+  const { data: doctors } = useFetchResourceQuery({
     url: doctorRoutes.get,
   });
 
-  const { data: patients, isLoading: isPatientLoading } = useFetchResourceQuery(
+  const { data: patients } = useFetchResourceQuery(
     {
       url: patientRoutes.get,
     }
@@ -76,14 +75,22 @@ export default function ReportUploadForm() {
   const doctor = doctors?.result?.doctorInfo || [];
   const patientIds = patients?.result?.users || [];
 
+type User = {
+  id: string;
+  username: string;
+  uniqueId: string;
+};
+
+
+
   const filteredDoctors = doctor.filter(
-    (p: any) =>
+    (p: User) =>
       p.username?.toLowerCase().includes(searchDoctor.toLowerCase()) ||
       p.uniqueId?.toLowerCase().includes(searchDoctor.toLowerCase())
   );
 
   const filteredPatients = (patientIds || []).filter(
-    (p: any) =>
+    (p: User) =>
       (p.username && p.username.toLowerCase().includes(searchValue)) ||
       (p.uniqueId && p.uniqueId.toString().includes(searchValue))
   );
@@ -189,7 +196,7 @@ export default function ReportUploadForm() {
                             />
                             <CommandEmpty>No doctor found.</CommandEmpty>
                             <CommandGroup>
-                              {filteredDoctors.map((doctor: any) => (
+                              {filteredDoctors.map((doctor: User) => (
                                 <CommandItem
                                   key={doctor.id}
                                   onSelect={() => {
@@ -242,7 +249,7 @@ export default function ReportUploadForm() {
                             />
                             <CommandEmpty>No patient found.</CommandEmpty>
                             <CommandGroup>
-                              {filteredPatients.map((patient: any) => (
+                              {filteredPatients.map((patient: User) => (
                                 <CommandItem
                                   key={patient.id}
                                   onSelect={() => {

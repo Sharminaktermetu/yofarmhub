@@ -10,7 +10,6 @@ import {
   FormControl,
   FormField,
   FormItem,
-  FormLabel,
   FormMessage,
 } from "@/components/atoms/form";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "../atoms/input-otp";
@@ -38,7 +37,7 @@ export function VerifyForm() {
       otpCode: "",
     },
   });
- const [forgetPassword, { isLoading }] = useCreateResourceMutation();
+ const [forgetPassword] = useCreateResourceMutation();
  async function onSubmit(values: z.infer<typeof formSchema>) {
    
         const payload = { ...values };
