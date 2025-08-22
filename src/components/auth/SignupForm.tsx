@@ -23,7 +23,7 @@ import {
   SelectValue,
 } from "@/components/atoms/select";
 import Link from "next/link";
-import { useCreateResourceMutation } from "@/redux/api/curd";
+
 import { authRoutes } from "@/constants/end-point";
 import { tagTypes } from "@/redux/tag-types";
 import useToaster from "@/hooks/useToaster";
@@ -32,12 +32,16 @@ import { setAuth } from "@/redux/features/slice/authSlice";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { Camera } from "lucide-react";
+import { useCreateResourceMutation } from "@/redux/api/curd";
 
 const currentYear = new Date().getFullYear();
 const years = Array.from({ length: 50 }, (_, i) => `${currentYear - i}`);
 
 const formSchema = z
   .object({
+    diagnosticLogo: z.instanceof(File).refine((file) => file.size < 5 * 1024 * 1024, {
+      message: "File size must be less than 5MB",
+    }),
     ownerName: z.string().min(1, "Owner name is required"),
     name: z.string().min(1, "Diagnostic name is required"),
     email: z.string().email({ message: "Enter a valid email" }),
@@ -48,7 +52,7 @@ const formSchema = z
     type: z.string().min(1, "Type is required"),
     password: z.string().min(6, "Minimum 6 characters"),
     confirmPassword: z.string(),
-    diagnosticLogo: z.instanceof(File),
+ 
   })
   .refine((data) => data.password === data.confirmPassword, {
     message: "Passwords do not match",
@@ -82,6 +86,7 @@ const SignupForm = () => {
 const [createUser, { isLoading }] = useCreateResourceMutation();
 
 async function onSubmit(values: z.infer<typeof formSchema>) {
+  console.log('clicked')
    const formData = new FormData();
   const {dateOfBirth, ...rest } = values;
 
@@ -99,12 +104,13 @@ async function onSubmit(values: z.infer<typeof formSchema>) {
   }
 
   try {
-     console.log(isLoading)
+     
     const response = await createUser({
       url: authRoutes.diagnosticForm,
       payload: formData,
       tags: tagTypes.diagnostic,
     }).unwrap();
+    console.log(response)
    if (response.status !== true) {
       showTost("error", response.message || "Registration failed");
     } else {
@@ -149,36 +155,49 @@ showTost("success", response.message || "Registration successful!");
           >
             {/* Logo */}
         
-          <div className="relative w-20 h-20 mx-auto">
-            <Image
-              src={
-                selectedFile
-                  ? URL.createObjectURL(selectedFile)
-                  : "/logo-placeholder.png"
-              }
-              alt="Diagnostic Logo"
-              width={80}
-              height={80}
-              className="rounded-full object-cover bg-blue-100"
+        {/* Logo */}
+<FormField
+  control={form.control}
+  name="diagnosticLogo"
+  render={({ field }) => (
+    <FormItem>
+      <div className="relative w-20 h-20 mx-auto">
+        <Image
+          src={
+            selectedFile
+              ? URL.createObjectURL(selectedFile)
+              : "/logo-placeholder.png"
+          }
+          alt="Diagnostic Logo"
+          width={80}
+          height={80}
+          className="rounded-full object-cover bg-blue-100"
+        />
+        <div className="absolute bottom-0 right-0 bg-white rounded-full p-1 shadow">
+          <label className="cursor-pointer">
+            <Camera className="w-4 h-4 text-gray-600" />
+            <input
+              type="file"
+              className="hidden"
+              accept="image/*"
+              onChange={(e) => {
+                const file = e.target.files?.[0];
+                if (file) {
+                  setSelectedFile(file);
+                  field.onChange(file); // ✅ connects file input to RHF
+                }
+              }}
             />
-            <div className="absolute bottom-0 right-0 bg-white rounded-full p-1 shadow">
-              <label className="cursor-pointer">
-                <Camera className="w-4 h-4 text-gray-600" />
-                <input
-                  type="file"
-                  className="hidden"
-                  accept="image/*"
-                  onChange={(e) => {
-                    const file = e.target.files?.[0];
-                    if (file) {
-                      setSelectedFile(file);
-                      form.setValue("diagnosticLogo", file);
-                    }
-                  }}
-                />
-              </label>
-            </div>
-          </div>
+          </label>
+        </div>
+      </div>
+      {/* Show error */}
+      <FormMessage />
+    </FormItem>
+  )}
+/>
+
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 my-6">
                      {/* Owner Name */}
             <FormField
@@ -226,19 +245,33 @@ showTost("success", response.message || "Registration successful!");
             />
 
             {/* Phone */}
-            <FormField
-              control={form.control}
-              name="phoneNumber"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Phone Number</FormLabel>
-                  <FormControl>
-                    <Input placeholder="Enter your Phone" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+<FormField
+  control={form.control}
+  name="phoneNumber"
+  render={({ field }) => (
+    <FormItem>
+      <FormLabel>Phone Number</FormLabel>
+      <FormControl>
+        <div className="flex">
+          
+          <Input
+            placeholder="Enter your Phone"
+            {...field}
+            className="rounded-l-none"
+            value={field.value?.startsWith("+88") ? field.value : `+88${field.value || ""}`}
+            onChange={(e) => {
+              const value = e.target.value;
+              // Ensure +88 is always there
+              field.onChange(value.startsWith("+88") ? value : `+88${value}`);
+            }}
+          />
+        </div>
+      </FormControl>
+      <FormMessage />
+    </FormItem>
+  )}
+/>
+
 
             {/* Trade License */}
             <FormField
