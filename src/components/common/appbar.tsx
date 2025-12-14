@@ -1,11 +1,9 @@
 'use client'
 import React from 'react'
-import { Input } from '@/components/atoms/input'
+
 
 import Image from 'next/image'
-// import NotificationIcon from '@/assets/icons/Notification'
-// import CartIcon from '@/assets/icons/CartIcon'
-import { Search } from 'lucide-react'
+
 
 import { useFetchResourceQuery } from '@/redux/api/curd'
 import { authRoutes } from '@/constants/end-point'
@@ -19,16 +17,11 @@ const AppBar = () => {
   });
 
   return (
-    <div className="flex items-center justify-between p-4  w-full shadow-md">
+    <div className="flex items-center justify-between p-4  w-full">
       <div className="flex-1 max-w-[730px] relative">
-        <Input
-          type="text"
-          placeholder="Search..."
-          className="w-full  text-black bg-[#F5F5F5]" // Add padding to the left
-        />
-        <span className="absolute inset-y-0 right-3 flex items-center text-gray-500">
-          <Search className="w-5 h-5" />
-        </span>
+      <h2 className='font-bold'>Hello, Harrison Mathovu.</h2>
+      <p>I hope you are having a good day.</p>
+      
       </div>
 
       <div className="flex items-center space-x-4">

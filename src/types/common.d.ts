@@ -39,3 +39,10 @@ interface CategorySelectorProps {
   openCategory: string | null
   toggleCategory: (category: string) => void
 }
+
+interface Feature {
+  id: string;
+  value: string;
+  label: string;
+  description?: string;
+}

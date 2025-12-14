@@ -28,10 +28,10 @@ const role = (user as { role?: userRole })?.role?.toLowerCase()?? ''
           <SidebarGroupLabel className="h-[74px]">
             <Image
               src={logo}
-              height={60}
-              width={60}
+              height={50}
+              width={50}
               alt="logo"
-              className="h-auto"
+              className="h-auto py-4"
             />
           </SidebarGroupLabel>
           <SidebarGroupContent>

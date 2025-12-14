@@ -51,27 +51,35 @@ const ForgetPassForm = () => {
   });
   const [forgetPassword] = useCreateResourceMutation();
 
-  async function onSubmit(values: z.infer<typeof formSchema>) {
-    const payload = { ...values };
+async function onSubmit(values: z.infer<typeof formSchema>) {
+  const payload = { ...values };
+
+  try {
     const response = await forgetPassword({
       url: authRoutes.forgot_password,
       tags: tagTypes.auth,
       payload,
     }).unwrap();
-    if (response.success === true) {
+
+    
+
+    if (response.success) {
       showTost("success", "Code sent successfully!");
       setShowCodeSend(true);
     } else {
-      // Handle error case
-      showTost("error", response.message);
+      showTost("error", response?.data?.message || "Something went wrong!");
     }
 
-    dispatch(setAuth({ token: response.result.verifyToken }));
+  } catch (error: any) {
+    console.error(error, "API error");
+    showTost("error", error?.data?.message || "Something went wrong!");
   }
+}
+
 
   return (
     <div className="min-h-screen flex items-center justify-center">
-      <div className="bg-[#F5F5F5] px-8 py-10 shadow-lg rounded-xl w-full max-w-2xl">
+      <div className="bg-[#F5F5F5] px-8 py-10 shadow-lg rounded-xl w-full max-w-lg mx-auto" >
         <div className="mb-6">
           <h1 className="text-2xl md:text-3xl font-bold text-gray-900">
             Forget Page

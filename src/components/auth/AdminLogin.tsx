@@ -29,9 +29,8 @@ import { setAuth } from "@/redux/features/slice/authSlice";
 const formSchema = z.object({
   email: z.string().email({ message: "Enter a valid email" }),
   password: z.string().min(6, "Minimum 6 characters"),
-  phoneNumber: z.string(),
   fcmToken: z.string(),
-  type: z.string(),
+ 
 });
 
 const AdminLoginForm = () => {
@@ -43,28 +42,30 @@ const AdminLoginForm = () => {
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      email: "",
-      password: "",
-      phoneNumber: "+8801755876658",
-      fcmToken: process.env.NEXT_PUBLIC_fcmToken || "",
-      type: "email",
+      email: "md.israfil1014@gmail.com",
+      password: "12345678",
+      fcmToken: "123456"
+      
     },
   });
 
   const [loginUser] = useCreateResourceMutation();
 
   const onSubmit = async (data: z.infer<typeof formSchema>) => {
+   
     try {
       const payload = { ...data };
+     
       const response = await loginUser({
         url: authRoutes.login,
         tags: tagTypes.auth,
         payload,
         
       }).unwrap();
+      
 
       // Store token and user in Redux
-      dispatch(setAuth({ token: response.result.accessToken }));
+      dispatch(setAuth({ token: response.data.accessToken }));
       showTost("success", "Login successful!");
       navigate.push("/dashboard"); // Redirect
     } catch (error: unknown) {
@@ -78,12 +79,14 @@ const AdminLoginForm = () => {
 
   return (
     <div className="min-h-screen flex items-center justify-center">
-      <div className="bg-[#F5F5F5] px-8 py-10 shadow-lg rounded-xl w-full max-w-2xl">
+      <div className="bg-[#F9F9F9] px-8 py-10 shadow-lg rounded-xl w-full max-w-md">
         <div className="mb-6">
           <h1 className="text-2xl md:text-3xl font-bold text-gray-900">
             Welcome back
           </h1>
         </div>
+
+
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
             {/* Email */}
@@ -92,7 +95,7 @@ const AdminLoginForm = () => {
               name="email"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Email Address</FormLabel>
+                  <FormLabel className="font-bold">Your Email</FormLabel>
                   <FormControl>
                     <Input placeholder="Enter your Email" {...field} />
                   </FormControl>
@@ -107,7 +110,7 @@ const AdminLoginForm = () => {
               name="password"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Password</FormLabel>
+                  <FormLabel className="font-bold">Password</FormLabel>
                   <FormControl>
                     <Input
                       type="password"
@@ -121,16 +124,16 @@ const AdminLoginForm = () => {
             />
             <Link
               href="/forgetpassword"
-              className="text-blue-600  flex justify-end w-full"
+              className="text-gray-500  flex justify-end w-full underline"
             >
-              Forgot Password
+              Forgot Password?
             </Link>
             <div className="col-span-1 md:col-span-2 ">
               <Button
                 type="submit"
                 className="w-full bg-primary mt-4 text-white py-4 px-6 h-14"
               >
-                GO to Dashboard
+               Admin Access
               </Button>
             </div>
           </form>

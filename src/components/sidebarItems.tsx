@@ -13,7 +13,7 @@ const SidebarItems: React.FC<IDrawerProps> = ({ item }) => {
   const handleLogout = () => {
     removeUserInfo('token') // clear localStorage / cookie
     console.log('User logged out')
-    router.push('/login') // redirect after logout
+    router.push('/') // redirect after logout
   }
 
   return (

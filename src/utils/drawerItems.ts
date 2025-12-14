@@ -1,15 +1,11 @@
 import { USER_ROLE } from '@/constant/role'
 import { DrawerItem, userRole } from '@/types/userRole'
+import { SubscriptIcon, User } from 'lucide-react'
+import { FiLogOut } from 'react-icons/fi'
+import { GoReport } from 'react-icons/go'
+import { MdDashboard } from 'react-icons/md'
 
-import { FiUser } from "react-icons/fi";
 
-import { BsPrescription2 } from "react-icons/bs";
-import { LiaBusinessTimeSolid } from "react-icons/lia";
-import { FaUserDoctor } from "react-icons/fa6";
-import { IoIosLogOut } from "react-icons/io";
-import { CiHospital1 } from "react-icons/ci";
-import { HeartPulse } from 'lucide-react';
-import { LiaMoneyBillWaveSolid } from "react-icons/lia";
 
 export const drawerItems = (role: userRole): DrawerItem[] => {
   const roleMenus: DrawerItem[] = []
@@ -18,55 +14,31 @@ export const drawerItems = (role: userRole): DrawerItem[] => {
     case USER_ROLE.ADMIN:
       roleMenus.push(
         {
-          title: 'Doctor Info',
-          path: `${role}/doctor-info`,
-          icon: FaUserDoctor,
+          title: 'Dashboard',
+          path: `/`,
+          icon: MdDashboard,
         },
         {
-          title: 'Patient Info',
-          path: `${role}/patient-info`,
-          icon: HeartPulse,
+          title: 'User List',
+          path: `${role}/user-list`,
+          icon: User,
         },
         {
-          title: 'Diagnostic Info',
-          path: `${role}/diagnostic-info`,
-          icon: CiHospital1,
+          title: 'Subscription’s',
+          path: `${role}/subscription-info`,
+          icon: SubscriptIcon,
         },
         {
-          title: 'Payment Request',
-          path: `${role}/payment-req`,
-          icon: LiaMoneyBillWaveSolid,
+          title: 'Market Report',
+          path: `${role}/market-report`,
+          icon: GoReport,
         },
        
      
       )
       break
 
-    case USER_ROLE.Diagnostic:
-      roleMenus.push(
-        {
-          title: 'Reports Upload',
-          path: `${role}/report-upload`,
-          icon: BsPrescription2,
-        },
-        {
-          title: 'Report History',
-          path: `${role}/report-history`,
-          icon: LiaBusinessTimeSolid,
-        },
-          {
-      title: 'Profile',
-      path: `${role as string}`,
-      icon: FiUser,
-    },
-      
-      )
-      break
-
-    // Add additional roles as needed
-
-    default:
-      break
+ 
   }
 
   return [...roleMenus]
@@ -77,6 +49,6 @@ export const footerItems = [
   {
     title: 'Logout',
     path: '#',
-    icon: IoIosLogOut,
+    icon: FiLogOut,
   },
 ]

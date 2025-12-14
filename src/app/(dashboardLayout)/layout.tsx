@@ -10,7 +10,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <div className="w-full">
         <AppBar />
 
-        <div className="h-auto min-h-[100vh]">{children}</div>
+        <div className="h-auto min-h-[100vh] bg-[#F9F9F9] p-6">{children}</div>
       </div>
     </SidebarProvider>
   )

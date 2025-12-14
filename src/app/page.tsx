@@ -1,5 +1,6 @@
 
-import SignupPage from './(authentication)/signup/page'
+import AdminLoginForm from '@/components/auth/AdminLogin'
+
 
 export default function Home() {
 
@@ -7,8 +8,8 @@ export default function Home() {
     <div className="p-6 flex flex-col gap-5 bg-[#F5F5F5]">
      
 
- 
-    <SignupPage/>
+ <AdminLoginForm />
+
     </div>
   )
 }

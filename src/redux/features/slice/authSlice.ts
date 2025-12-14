@@ -38,7 +38,7 @@ const authSlice = createSlice({
   reducers: {
     setAuth: (state, action: PayloadAction<{ token: string }>) => {
       const decoded = jwtDecode<DecodedToken>(action.payload.token);
-
+console.log(decoded)
       state.token = action.payload.token;
       state.user = {
         

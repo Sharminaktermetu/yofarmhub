@@ -21,7 +21,7 @@ const config: Config = {
           foreground: 'hsl(var(--popover-foreground))',
         },
         primary: {
-          DEFAULT: '#1C88FF',
+          DEFAULT: '#47A973',
           foreground: 'hsl(var(--primary-foreground))',
         },
         secondary: {

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import localFont from 'next/font/local'
+// @ts-ignore: allow importing global CSS without a type declaration
 import './globals.css'
 import dynamic from 'next/dynamic';
 import { Toaster } from '@/components/ui/sonner';
@@ -7,7 +8,7 @@ import { Toaster } from '@/components/ui/sonner';
 const Providers = dynamic(() => import('@/lib/providers'));
 
 const geistSans = localFont({
-  src: './fonts/GeistVF.woff',
+  src: './fonts/GeistMonoVF.woff',
   variable: '--font-geist-sans',
   weight: '100 900',
 })
@@ -29,10 +30,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <Toaster/>
+   
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        <Toaster />
         <Providers>{children}</Providers>
       </body>
     </html>
