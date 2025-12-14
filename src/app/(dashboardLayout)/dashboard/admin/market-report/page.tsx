@@ -18,7 +18,7 @@ import useToaster from "@/hooks/useToaster";
 import { useCreateResourceMutation, useFetchResourceQuery } from "@/redux/api/curd";
 import { tagTypes } from "@/redux/tag-types";
 import { marketReportRoutes } from "@/constants/end-point";
-import ItemCard from "@/components/common/Cards/ItemCard";
+import ItemCard, { ItemCardProps } from "@/components/common/Cards/ItemCard";
 
 // ✅ Validation Schema
 const itemSchema = z.object({
@@ -41,11 +41,9 @@ const itemSchema = z.object({
 
 type ItemFormData = z.infer<typeof itemSchema>;
 
-interface ItemFormProps {
-  onSave: (item: ItemFormData) => void;
-}
 
-const ItemForm: React.FC<ItemFormProps> = ({ onSave }) => {
+
+const ItemForm = () => {
   const form = useForm<ItemFormData>({
     resolver: zodResolver(itemSchema),
     defaultValues: {
@@ -84,7 +82,7 @@ const onSubmit = async (data: ItemFormData) => {
 
     showToast("success", "Item saved successfully!");
   
-    onSave(data);
+    
     form.reset();
   } catch (error) {
     console.error("❌ Error creating item:", error);
@@ -228,13 +226,13 @@ const onSubmit = async (data: ItemFormData) => {
         </form>
       </Form>
      <div className="space-y-4 mt-6">
-       {items?.data?.map((item, index) => (
+       {items?.data?.map((item: ItemCardProps, index: number) => (
          <ItemCard
               key={index}
-              name={item.productName}
+              productName={item.productName}
               currentPrice={item.currentPrice}
               recentPrice={item.recentPrice}
-              growth={item.changePercentage}
+              changePercentage={item.changePercentage}
               growthPositive={parseFloat(item.changePercentage) > 0}
 
             />
