@@ -2,8 +2,7 @@
 
 import { Button } from '@/components/atoms/button';
 import SubscriptionPlan from '@/components/common/Cards/SubscriptionPlan';
-import { Feature } from '@/types/common';
-import React, { useState } from 'react';
+
 
 
 
@@ -14,14 +13,7 @@ export default function HomePage() {
 
 
  
-  const [basicTitle, setBasicTitle] = useState('');
-  const [basicDesc, setBasicDesc] = useState('');
-  const [basicPrice, setBasicPrice] = useState(0);
-  const [basicFeatures, setBasicFeatures] = useState<Feature[]>([]); // ✅ typed
-  const [primeTitle, setPrimeTitle] = useState('');
-  const [primeDesc, setPrimeDesc] = useState('');
-  const [primePrice, setPrimePrice] = useState(0);
-  const [primeFeatures, setPrimeFeatures] = useState<Feature[]>([]); // ✅ typed
+ 
 
   return (
     <div>
@@ -46,12 +38,7 @@ export default function HomePage() {
         allFeatures={featureOptions}
       />
 
-      <SubscriptionPlan
-        code="ENTERPRISE"
-        planName="Yofarm Hub Enterprise"
-        allFeatures={featureOptions}
       
-      />
     </div>
     </div>
 
